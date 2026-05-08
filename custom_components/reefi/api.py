@@ -125,11 +125,24 @@ class ReefiApi:
         await self.apply_command(params)
 
     async def set_manual_mode_delay(self, minutes: int) -> None:
-        """Hold manual settings for N minutes; 0 = clear (resume schedule)."""
+        """Hold manual settings for N minutes (uses the device's stored
+        config). Don't pass 0 to "resume" — call resume_schedule() instead,
+        which uses the device's dedicated /resume.txt endpoint and avoids
+        any side effects on the stored MMSetDelay default."""
         await self.apply_command({"MMSetDelay": minutes})
 
     async def resume_schedule(self) -> None:
-        await self.set_manual_mode_delay(0)
+        """Resume the device's normal schedule.
+
+        Uses /resume.txt — the same endpoint the device's own web UI uses
+        for its 'Resume Program' button. Distinct from MMSetDelay=0 because
+        that path may touch the stored default-hold config.
+        """
+        try:
+            await self._get("resume.txt")
+        except ReefiApiError as err:
+            _LOGGER.warning("/resume.txt failed (%s); falling back to MMSetDelay=0", err)
+            await self.apply_command({"MMSetDelay": 0})
 
 
 # ── parsers ──────────────────────────────────────────────────────────────────
