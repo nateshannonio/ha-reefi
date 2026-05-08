@@ -20,7 +20,7 @@ For each controller:
 ### Via HACS (recommended)
 
 1. In Home Assistant, open HACS → Integrations → ⋮ → *Custom repositories*.
-2. Add `https://github.com/nshannon/ha-reefi` as an *Integration*.
+2. Add `https://github.com/nateshannonio/ha-reefi` as an *Integration*.
 3. Search for **ReeFi** and install.
 4. Restart Home Assistant.
 5. Settings → Devices & Services → *Add Integration* → **ReeFi** → enter the
