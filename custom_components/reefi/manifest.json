@@ -1,0 +1,12 @@
+{
+  "domain": "reefi",
+  "name": "ReeFi",
+  "version": "0.1.0",
+  "documentation": "https://github.com/nshannon/ha-reefi",
+  "issue_tracker": "https://github.com/nshannon/ha-reefi/issues",
+  "codeowners": ["@nshannon"],
+  "config_flow": true,
+  "iot_class": "local_polling",
+  "integration_type": "device",
+  "requirements": []
+}

@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add ReeFi device",
+        "description": "Enter the IP address or hostname of your ReeFi controller. The device must be reachable on your local network.",
+        "data": {
+          "host": "Host",
+          "name": "Name (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the device. Check the IP address and that the controller is powered on."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": { "name": "Temperature" },
+      "power": { "name": "Power" },
+      "fan_rpm": { "name": "Fan Speed" },
+      "fan_pct": { "name": "Fan Duty" },
+      "moon_phase": { "name": "Moon Phase" },
+      "mode": { "name": "Mode" },
+      "runtime": { "name": "Uptime" }
+    }
+  }
+}
